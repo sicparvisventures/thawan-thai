@@ -1,0 +1,121 @@
+# Thawan Thai Webshop - Cursor Rules
+
+## Project Overview
+PWA webshop voor Thawan Thai Take-Away restaurant in Ledeberg. Mobile-first, Next.js 15, TypeScript, Tailwind CSS.
+
+## Tech Stack
+- Next.js 15 (App Router)
+- TypeScript (strict mode)
+- Tailwind CSS 4
+- Framer Motion
+- Zustand (state management)
+- Lucide React (icons)
+- React Hook Form + Zod (form validation)
+
+## Design System
+
+### Colors
+- Brand Teal: #1A5653 (primary actions, headers)
+- Brand Teal Dark: #0F3533 (hover states)
+- Brand Gold: #D4A84B (prices, CTAs, highlights)
+- Background: #FAFAF8
+- Surface: #FFFFFF
+- Text Primary: #1A1A1A
+- Text Secondary: #666666
+- Border: #E8E8E5
+- Success: #22C55E
+- Error: #EF4444
+
+### Typography
+- Font: Inter
+- Headings: Semi-bold (600)
+- Body: Regular (400), 17px
+- Captions: 13px
+
+### Spacing
+- Page padding: 16px (px-4)
+- Section spacing: 24px (space-y-6)
+- Card padding: 16px (p-4)
+
+### Border Radius
+- Cards: 16px (rounded-2xl)
+- Buttons: 12px (rounded-xl)
+- Inputs: 12px (rounded-xl)
+- Pills/Badges: rounded-full
+
+## Project Structure
+
+```
+src/
+├── app/                    # Next.js App Router pages
+│   ├── page.tsx           # Landing page
+│   ├── menu/              # Menu page
+│   ├── cart/              # Cart page
+│   ├── checkout/          # Checkout page
+│   ├── contact/           # Contact page
+│   └── admin/             # Admin panel
+├── components/
+│   ├── ui/                # Base UI components (Button, Card, Input, Badge)
+│   ├── layout/            # Layout components (Header, Footer, BottomNav)
+│   ├── menu/              # Menu components (MenuItem, CategoryNav, MenuSearch)
+│   ├── cart/              # Cart components (CartItem, CartSummary)
+│   └── admin/             # Admin components
+├── lib/
+│   ├── data/              # Static menu data
+│   ├── store/             # Zustand stores (cart, admin)
+│   └── utils/             # Utility functions (format, validation)
+├── hooks/                 # Custom React hooks
+└── types/                 # TypeScript type definitions
+```
+
+## Key Files
+
+- `src/lib/data/menu.ts` - Complete menu with 130+ items
+- `src/lib/store/cart.ts` - Cart state management
+- `src/lib/store/admin.ts` - Admin state management
+- `src/types/index.ts` - All TypeScript types
+
+## Admin Access
+- URL: /admin/login
+- Password: thawan2024
+
+## Coding Guidelines
+
+### Components
+- Use functional components with TypeScript
+- Named exports only
+- Props interface above component
+- Use Framer Motion for animations
+
+### Styling
+- Tailwind CSS only, no inline styles
+- Mobile-first responsive design
+- Use design system colors via CSS variables
+- Use `.ios-press` class for touch feedback
+
+### State Management
+- Zustand for global state (cart, admin)
+- Local state for UI-only state
+- Persist cart to localStorage
+
+## Don'ts
+- No emojis anywhere
+- No hardcoded colors (use design tokens)
+- No class components
+- No any types
+- No console.logs in production
+
+## Do's
+- Use Lucide icons only
+- Add loading states
+- Handle errors gracefully
+- Test on mobile first
+- Use semantic HTML
+- Add proper TypeScript types
+- Use motion for animations
+
+## Language
+- UI text: Dutch (Nederlands)
+- Code comments: Dutch or English
+- Variable names: English
+

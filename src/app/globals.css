@@ -1,26 +1,275 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   THAWAN THAI DESIGN SYSTEM
+   Based on the iconic Thawan Thai logo and brand identity
+   
+   Color Philosophy:
+   - Forest Green (#1A5D1A): The heart of Thai nature, used in their logo text
+   - Golden Yellow (#F5E100): Warmth of Thai sunshine, their signature background
+   - Sun Gold (#E5A000): The golden sun from their logo, for accents
+   - Cream (#FFFDE7): Soft, warm backgrounds that complement the vibrant colors
+   
+   This palette honors their 25+ year brand heritage while modernizing for digital
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary Brand Colors - Extracted from Thawan Thai Logo */
+  --thawan-green: #1A5D1A;           /* Deep forest green - logo text */
+  --thawan-green-dark: #0F3D0F;      /* Darker shade for hover states */
+  --thawan-green-light: #2E7D32;     /* Lighter green for accents */
+  
+  --thawan-gold: #E5A000;            /* Golden sun - from logo center */
+  --thawan-gold-light: #F5B800;      /* Lighter gold for highlights */
+  --thawan-gold-dark: #C98A00;       /* Darker gold for depth */
+  
+  --thawan-yellow: #F5E100;          /* Signature bright yellow */
+  --thawan-yellow-soft: #FFF9C4;     /* Soft yellow for backgrounds */
+  
+  /* Neutral Colors - Warm undertones to complement brand */
+  --background: #FFFEF7;             /* Warm off-white, slight cream */
+  --surface: #FFFFFF;                /* Pure white for cards */
+  --surface-elevated: #FFFDE7;       /* Cream for elevated surfaces */
+  
+  --primary: #1C1C1C;                /* Near-black for text */
+  --secondary: #5C5C5C;              /* Medium gray for secondary text */
+  --tertiary: #8A8A8A;               /* Light gray for hints */
+  
+  --border: #E8E4D9;                 /* Warm gray border */
+  --border-light: #F0EDE3;           /* Lighter border variant */
+  
+  /* Accent Colors */
+  --accent-orange: #E07020;          /* Warm orange for alerts/CTAs */
+  
+  /* Status Colors */
+  --success: #2E7D32;                /* Uses brand green */
+  --warning: #E5A000;                /* Uses brand gold */
+  --error: #C62828;                  /* Deep red */
+  
+  /* Safe Areas */
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+  --bottom-nav-height: calc(64px + var(--safe-area-bottom));
 }
 
 @theme inline {
+  /* Core Colors */
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-tertiary: var(--tertiary);
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+  
+  /* Brand Colors */
+  --color-thawan-green: var(--thawan-green);
+  --color-thawan-green-dark: var(--thawan-green-dark);
+  --color-thawan-green-light: var(--thawan-green-light);
+  --color-thawan-gold: var(--thawan-gold);
+  --color-thawan-gold-light: var(--thawan-gold-light);
+  --color-thawan-gold-dark: var(--thawan-gold-dark);
+  --color-thawan-yellow: var(--thawan-yellow);
+  --color-thawan-yellow-soft: var(--thawan-yellow-soft);
+  
+  /* Legacy aliases for backward compatibility */
+  --color-brand-teal: var(--thawan-green);
+  --color-brand-teal-dark: var(--thawan-green-dark);
+  --color-brand-teal-light: var(--thawan-green-light);
+  --color-brand-gold: var(--thawan-gold);
+  --color-brand-gold-light: var(--thawan-gold-light);
+  --color-brand-orange: var(--accent-orange);
+  --color-brand-cream: var(--surface-elevated);
+  
+  /* Status Colors */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  
+  /* Typography - Using a more distinctive font stack */
+  --font-sans: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Border Radius */
+  --radius-standard: 12px;
+  --radius-large: 16px;
+  --radius-card: 16px;
+  
+  /* Shadows - Warmer tones */
+  --shadow-card: 0 2px 8px rgba(26, 93, 26, 0.06);
+  --shadow-elevated: 0 4px 20px rgba(26, 93, 26, 0.1);
+  --shadow-gold: 0 4px 16px rgba(229, 160, 0, 0.25);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base Styles */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--primary);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+
+/* Prevent iOS zoom on input focus */
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+/* Scrollbar Hide */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* iOS Press Effect */
+.ios-press {
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+.ios-press:active {
+  transform: scale(0.97);
+  opacity: 0.8;
+}
+
+/* iOS Card */
+.ios-card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+/* iOS Elevated */
+.ios-elevated {
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Thawan Elevated - With gold glow */
+.thawan-elevated {
+  box-shadow: var(--shadow-gold);
+}
+
+/* Safe Area Utilities */
+.safe-top {
+  padding-top: var(--safe-area-top);
+}
+.safe-bottom {
+  padding-bottom: var(--safe-area-bottom);
+}
+.safe-x {
+  padding-left: var(--safe-area-left);
+  padding-right: var(--safe-area-right);
+}
+
+/* Content Safe (for pages with bottom nav) */
+.content-safe {
+  padding-bottom: var(--bottom-nav-height);
+}
+
+/* Selection - Brand gold */
+::selection {
+  background: var(--thawan-gold);
+  color: white;
+}
+
+/* Focus Styles - Brand green */
+:focus-visible {
+  outline: 2px solid var(--thawan-green);
+  outline-offset: 2px;
+}
+
+/* Smooth scroll for iOS */
+@supports (-webkit-overflow-scrolling: touch) {
+  .scroll-smooth {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ==========================================================================
+   THAWAN THAI SPECIAL COMPONENTS
+   ========================================================================== */
+
+/* Gradient backgrounds inspired by the logo */
+.thawan-gradient-hero {
+  background: linear-gradient(135deg, var(--thawan-green) 0%, var(--thawan-green-dark) 100%);
+}
+
+.thawan-gradient-gold {
+  background: linear-gradient(135deg, var(--thawan-gold) 0%, var(--thawan-gold-dark) 100%);
+}
+
+.thawan-gradient-warm {
+  background: linear-gradient(180deg, var(--thawan-yellow-soft) 0%, var(--background) 100%);
+}
+
+/* Bottom nav with brand styling */
+.thawan-nav {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 254, 247, 0.98) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Active nav indicator */
+.thawan-nav-active {
+  background: linear-gradient(135deg, var(--thawan-green) 0%, var(--thawan-green-light) 100%);
+}
+
+/* Gold accent button */
+.thawan-btn-gold {
+  background: linear-gradient(135deg, var(--thawan-gold) 0%, var(--thawan-gold-light) 100%);
+  box-shadow: 0 4px 12px rgba(229, 160, 0, 0.3);
+}
+
+.thawan-btn-gold:hover {
+  box-shadow: 0 6px 16px rgba(229, 160, 0, 0.4);
+}
+
+/* Green accent button */
+.thawan-btn-green {
+  background: linear-gradient(135deg, var(--thawan-green) 0%, var(--thawan-green-light) 100%);
+  box-shadow: 0 4px 12px rgba(26, 93, 26, 0.3);
+}
+
+.thawan-btn-green:hover {
+  box-shadow: 0 6px 16px rgba(26, 93, 26, 0.4);
+}
+
+/* Card with subtle brand accent */
+.thawan-card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(26, 93, 26, 0.04), 0 0 0 1px rgba(26, 93, 26, 0.02);
+}
+
+/* Opening hours table styling */
+.hours-table {
+  font-variant-numeric: tabular-nums;
+}
+
+.hours-table .hours-time {
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .hours-table .hours-time {
+    font-size: 0.8125rem;
+  }
 }

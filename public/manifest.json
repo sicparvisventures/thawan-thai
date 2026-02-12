@@ -1,0 +1,87 @@
+{
+  "name": "Thawan Thai Take-Away",
+  "short_name": "Thawan Thai",
+  "description": "Bestel online bij Thawan Thai Take-Away - Authentieke Thaise keuken in Ledeberg",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAF8",
+  "theme_color": "#1A5653",
+  "orientation": "portrait",
+  "scope": "/",
+  "lang": "nl-BE",
+  "categories": ["food", "restaurant"],
+  "icons": [
+    {
+      "src": "/appiconthai.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/appiconthai.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/appiconthai.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/appiconthai.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/appiconthai.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/appiconthai.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/appiconthai.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/appiconthai.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/appiconthai.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Menu",
+      "short_name": "Menu",
+      "description": "Bekijk het menu",
+      "url": "/menu",
+      "icons": [{ "src": "/appiconthai.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Winkelmand",
+      "short_name": "Winkelmand",
+      "description": "Bekijk je winkelmand",
+      "url": "/cart",
+      "icons": [{ "src": "/appiconthai.png", "sizes": "96x96" }]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}
